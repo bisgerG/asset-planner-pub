@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-01",
-  "dataAsOf": "2026-10-30",
+  "updated": "2026-12-01",
+  "dataAsOf": "2026-11-30",
   "product": "00685L.TW",
   "applyToSlider": false,
   "measured": {
@@ -32,28 +32,28 @@
   "fee": 0.48,
   "windows": {
     "1y": {
-      "beta": 2.06,
-      "alphaVsPrice": -11.4,
-      "carry": 17.7,
+      "beta": 2.08,
+      "alphaVsPrice": -11.2,
+      "carry": 17.5,
       "days": 250
     },
     "2y": {
-      "beta": 2.02,
-      "alphaVsPrice": -4.1,
-      "carry": 10.4,
+      "beta": 2.05,
+      "alphaVsPrice": -4.3,
+      "carry": 10.6,
       "days": 502
     },
     "3y": {
-      "beta": 2.03,
-      "alphaVsPrice": -3.4,
-      "carry": 9.7,
+      "beta": 2.05,
+      "alphaVsPrice": -3.7,
+      "carry": 10,
       "days": 754
     },
     "5y": {
-      "beta": 2,
-      "alphaVsPrice": 2.7,
-      "carry": 3.6,
-      "days": 1210
+      "beta": 2.02,
+      "alphaVsPrice": 2.5,
+      "carry": 3.8,
+      "days": 1209
     }
   },
   "method": "00685L.TW vs ^TWII 日報酬 OLS 迴歸;carry = 2×現金殖利率(假設 3.4%) − α − 內扣 0.48%",
