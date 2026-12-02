@@ -1,22 +1,22 @@
 {
   "version": "V3.1",
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "product": {
     "ticker": "00685L",
     "name": "群益臺灣加權正2"
   },
   "taiex": {
-    "date": "2026-11-30",
-    "close": 41119.55,
-    "change": 1811.47,
-    "changePct": 4.61
+    "date": "2026-12-01",
+    "close": 41540.04,
+    "change": 420.49,
+    "changePct": 1.02
   },
   "reserve": {
     "ath": 49822.55,
     "athDate": "2026-10-06",
     "trough": 36033.29,
     "troughDate": "2026-11-20",
-    "curDd": -17.47,
+    "curDd": -16.62,
     "maxDd": -27.68,
     "deployed": 0.1667,
     "tranches": [
@@ -27,8 +27,8 @@
         "share": 0.16666666666666666,
         "triggerIndex": 37367,
         "fired": true,
-        "distPts": -3753,
-        "distPct": -9.13,
+        "distPts": -4173,
+        "distPct": -10.05,
         "leveredDd": -43.7
       },
       {
@@ -38,8 +38,8 @@
         "share": 0.3333333333333333,
         "triggerIndex": 32385,
         "fired": false,
-        "distPts": -8735,
-        "distPct": -21.24,
+        "distPts": -9155,
+        "distPct": -22.04,
         "leveredDd": -57.7
       },
       {
@@ -49,8 +49,8 @@
         "share": 0.5,
         "triggerIndex": 27402,
         "fired": false,
-        "distPts": -13717,
-        "distPct": -33.36,
+        "distPts": -14138,
+        "distPct": -34.03,
         "leveredDd": -69.7
       }
     ],
@@ -105,19 +105,19 @@
       "level": -0.25,
       "triggerIndex": 37367,
       "reached": false,
-      "distPts": -3753,
-      "distPct": -9.13
+      "distPts": -4173,
+      "distPct": -10.05
     },
     "reset": {
       "gapDays": 63,
       "lastDate": "2026-09-22",
       "lastClose": 47800.17,
-      "elapsed": 44,
+      "elapsed": 45,
       "gateOpen": false,
-      "gateIn": 19,
+      "gateIn": 18,
       "gateEta": "2026-12-22",
       "level": 49822.55,
-      "levelPct": 21.17,
+      "levelPct": 19.94,
       "resets": 20,
       "blocked": 244
     },
@@ -128,8 +128,8 @@
       "share": 0.3333333333333333,
       "triggerIndex": 32385,
       "fired": false,
-      "distPts": -8735,
-      "distPct": -21.24,
+      "distPts": -9155,
+      "distPct": -22.04,
       "leveredDd": -57.7
     }
   },
@@ -705,11 +705,11 @@
     "epsAsOf": "2026 Q1"
   },
   "pe": {
-    "value": 27.8007,
-    "display": 27.8,
-    "asOf": "2026-11-30",
+    "value": 28.764,
+    "display": 28.76,
+    "asOf": "2026-12-01",
     "exact": true,
-    "pctile": 97.389,
+    "pctile": 98.1771,
     "pace": {
       "minPct": 0.8,
       "label": "慢速",
@@ -2249,6 +2249,10 @@
     [
       "2026-11",
       27.8007
+    ],
+    [
+      "2026-12",
+      28.764
     ]
   ],
   "ddHistory": [
@@ -3743,6 +3747,10 @@
     [
       "2026-11",
       -17.47
+    ],
+    [
+      "2026-12",
+      -16.62
     ]
   ],
   "sources": {
