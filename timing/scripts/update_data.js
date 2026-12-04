@@ -526,15 +526,28 @@ function reserveState(rows) {
 }
 
 
-/** 月底回撤序列（供走勢圖）。 */
+/**
+ * 月度回撤序列（供走勢圖）：[年月, 月底回撤%, 當月最深收盤回撤%, 最深那天是幾號]。
+ *
+ * 只取月底會漏掉「月中跌破觸發線、月底前又彈回」的月份 —— 例如 2026-11-20
+ * 收盤 −27.7%（第 1 批已觸發），月底卻彈回 −17.5%，圖上就看不到碰過 −25%。
+ * 觸發規則看的是每天的收盤，所以圖要畫當月最深的那個收盤。
+ * 第 2 欄（月底，當月未結束時＝最新收盤）保留給「目前」紅點與提示框。
+ */
 function drawdownMonthly(rows) {
   const byMonth = new Map();
   let ath = -Infinity;
   for (const [d, c] of rows) {
     if (c > ath) ath = c;
-    byMonth.set(d.slice(0, 7), c / ath - 1);   // 每月最後一筆會覆蓋前面的
+    const ym = d.slice(0, 7), dd = c / ath - 1;
+    const m = byMonth.get(ym);
+    if (!m) byMonth.set(ym, { end: dd, min: dd, day: Number(d.slice(8, 10)) });
+    else {
+      m.end = dd;                                  // 每月最後一筆會覆蓋前面的
+      if (dd < m.min) { m.min = dd; m.day = Number(d.slice(8, 10)); }
+    }
   }
-  return [...byMonth.entries()].map(([ym, dd]) => [ym, r2(dd * 100)]);
+  return [...byMonth.entries()].map(([ym, m]) => [ym, r2(m.end * 100), r2(m.min * 100), m.day]);
 }
 
 

@@ -1559,7 +1559,11 @@ footer code{background:rgba(255,255,255,.12); padding:1px 4px; border-radius:3px
     var FS = narrow ? 10 : 12;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     var pw = W - L - R, ph = H - T - B;
-    var lo = Math.min.apply(null, hist.map(function (p) { return p[1]; }).concat([-45]));
+    // 每月畫「當月最深的收盤」(p[2]) 而不是月底 (p[1])：觸發規則看每天收盤，
+    // 只畫月底會讓「月中跌破 −25%、月底又彈回」的月份在圖上像是沒碰過線
+    // （2026-11-20 收盤 −27.7%，月底 −17.5%）。舊格式 data.json 沒有 p[2]，退回月底值。
+    var low = function (p) { return p[2] != null ? p[2] : p[1]; };
+    var lo = Math.min.apply(null, hist.map(low).concat([-45]));
     var yMin = Math.floor((lo - 4) / 10) * 10, yMax = 0;
     // X 軸依「年月」而非陣列索引 —— ddHistory 有 10 個月缺漏（2008-12、2009-01…），
     // 按索引等距排點會讓時間軸變成非等距、年份刻度也畫在錯誤的水平位置。
@@ -1595,11 +1599,12 @@ footer code{background:rgba(255,255,255,.12); padding:1px 4px; border-radius:3px
     });
 
     // 面積 + 線
-    var pts = hist.map(function (p, i) { return toX(i).toFixed(1) + ',' + toY(p[1]).toFixed(1); });
+    var pts = hist.map(function (p, i) { return toX(i).toFixed(1) + ',' + toY(low(p)).toFixed(1); });
     mk(svg, 'polygon', { points: L + ',' + toY(0) + ' ' + pts.join(' ') + ' ' + (L + pw) + ',' + toY(0),
       fill: '#16255c', opacity: .10 });
     mk(svg, 'polyline', { points: pts.join(' '), fill: 'none', stroke: '#16255c', 'stroke-width': 1.6 });
 
+    // 紅點＝最新收盤（p[1]）。本月若曾跌得更深，紅點會落在線尾上方。
     var lastI = hist.length - 1;
     mk(svg, 'circle', { cx: toX(lastI), cy: toY(hist[lastI][1]), r: 4.5, fill: '#d32f2f', stroke: '#fff', 'stroke-width': 1.5 });
 
@@ -1614,11 +1619,21 @@ footer code{background:rgba(255,255,255,.12); padding:1px 4px; border-radius:3px
         for (var i = 0; i < hist.length; i++) { var dx = Math.abs(toX(i) - sx); if (dx < bd) { bd = dx; bi = i; } }
       }
       var r = svg.getBoundingClientRect();
-      hov.setAttribute('cx', toX(bi)); hov.setAttribute('cy', toY(hist[bi][1])); hov.setAttribute('opacity', 1);
-      tip.textContent = hist[bi][0].replace('-', ' / ') + '　回撤 ' + hist[bi][1].toFixed(1) + '%';
+      var p = hist[bi];
+      hov.setAttribute('cx', toX(bi)); hov.setAttribute('cy', toY(low(p))); hov.setAttribute('opacity', 1);
+      tip.textContent = p[0].replace('-', ' / ') + '　';
+      if (p[2] != null && p[2] < p[1] - 0.05) {
+        // 月中比月底深：兩個都講，不然使用者會對不上「那天明明跌破了」。
+        tip.textContent += '當月最深 ' + p[2].toFixed(1) + '%';
+        tip.appendChild(document.createElement('br'));
+        tip.appendChild(document.createTextNode(Number(p[0].slice(5)) + '/' + p[3] + ' 收盤・'
+          + (bi === hist.length - 1 ? '最新 ' : '月底 ') + p[1].toFixed(1) + '%'));
+      } else {
+        tip.textContent += '回撤 ' + low(p).toFixed(1) + '%';
+      }
       if (r.width) {
         tip.style.left = (toX(bi) * r.width / W) + 'px';
-        tip.style.top = (toY(hist[bi][1]) * r.height / H) + 'px';
+        tip.style.top = (toY(low(p)) * r.height / H) + 'px';
       }
       tip.style.opacity = 1;
       return bi;
@@ -1627,11 +1642,12 @@ footer code{background:rgba(255,255,255,.12); padding:1px 4px; border-radius:3px
     bindProbe(svg, wrap, hist.length, show, hide).attach(hit, W);
 
     // 螢幕閱讀器替代：aria-label 只有一句話，拿不到任何數值。
-    var deepest = hist.reduce(function (a, b) { return b[1] < a[1] ? b : a; }, hist[0]);
+    var deepest = hist.reduce(function (a, b) { return low(b) < low(a) ? b : a; }, hist[0]);
     var last = hist[hist.length - 1];
-    svg.setAttribute('aria-label', '加權指數自歷史高點回撤走勢，近 20 年月度。'
+    svg.setAttribute('aria-label', '加權指數自歷史高點回撤走勢，近 20 年月度'
+      + (last[2] != null ? '，每月取當月最深的收盤' : '') + '。'
       + '目前 ' + last[1].toFixed(2) + '%（' + last[0] + '）；'
-      + '期間最深 ' + deepest[1].toFixed(2) + '%（' + deepest[0] + '）；'
+      + '期間最深 ' + low(deepest).toFixed(2) + '%（' + deepest[0] + '）；'
       + '加碼觸發線在 ' + levels.map(function (t) { return (t.level * 100).toFixed(0) + '%'; }).join('、') + '。');
   }
 
@@ -2401,7 +2417,10 @@ footer code{background:rgba(255,255,255,.12); padding:1px 4px; border-radius:3px
     paintAllocation();
 
     $('ddFoot').textContent = '紅色虛線是「該把現金投進去」的水位（'
-      + res.tranches.map(function (t) { return (t.level * 100).toFixed(0) + '%'; }).join(' / ') + '）';
+      + res.tranches.map(function (t) { return (t.level * 100).toFixed(0) + '%'; }).join(' / ') + '）'
+      + (d.ddHistory.length && d.ddHistory[d.ddHistory.length - 1][2] != null
+        ? '；每個月畫的是當月跌最深那天的收盤，不是月底 —— 月中跌破又彈回的月份也看得到'
+        : '');
 
     /* ── 走勢圖的資料缺漏揭露 ─────────────────────────────────
        taiex_daily.json 在最初建檔時，有幾個月份的來源抓取靜默失敗（sources.js
@@ -2722,10 +2741,15 @@ footer code{background:rgba(255,255,255,.12); padding:1px 4px; border-radius:3px
     var gaps = findGaps(ddSlice);
     if (gaps.length) {
       var gfc = gaps.filter(function (g) { return g >= '2008-09' && g <= '2009-06'; }).length > 0;
+      // 改畫「當月最深收盤」後，海嘯最低收盤（2008-11-20）本身有資料，谷底深度不再被低估；
+      // 舊格式（只有月底值）時，缺的 2008-12、2009-01 月底比 2008-11 月底更深，才會淺約 2 個百分點。
+      var ddHasMin = ddSlice[ddSlice.length - 1][2] != null;
       $('ddGap').innerHTML = '⚠ 這張圖有 <b>' + gaps.length + '</b> 個月份沒有資料（'
         + gaps.slice(0, 6).join('、') + (gaps.length > 6 ? ' 等' : '')
         + '）—— 當初建檔時來源抓取失敗，且排程只回頭補最近 3 個月，所以補不回來。'
-        + (gfc ? '<b>受影響最大的是 2008 金融海嘯谷底：圖上看到的最深跌幅比實際淺約 2 個百分點。</b>' : '');
+        + (gfc ? (ddHasMin
+          ? '其中幾個月落在 2008 金融海嘯谷底之後；最低收盤那天（2008-11-20）有資料，所以最深那一點沒有被低估。'
+          : '<b>受影響最大的是 2008 金融海嘯谷底：圖上看到的最深跌幅比實際淺約 2 個百分點。</b>') : '');
     }
 
     var rzT = null;
