@@ -179,6 +179,13 @@ tbody tr.rec{background:#e8eefa; font-weight:700}
 /* 規則水位（−25/−35/−45）是中性的規則，不是損益，不上漲跌色。 */
 .rule-num{color:var(--ink); font-weight:700}
 .tblnote{margin-top:8px; font-size:12.5px; color:var(--muted); font-weight:600}
+/* 「什麼時候動手」：觸發判斷與執行時點的明文規則（收盤價、下一個交易日）。
+   不能用 .tblnote 那種灰色小字 —— 這是會直接影響下單時機的規則。 */
+.when{margin-top:12px; padding:10px 12px; background:var(--panel); border:1px solid var(--line);
+  border-left:3px solid var(--core); border-radius:6px; font-size:14px; line-height:1.65}
+.when > b.h{display:block; margin-bottom:4px; color:var(--navy)}
+.when ul{margin:0; padding-left:1.2em}
+.when li{margin:2px 0}
 h3.sec{margin:14px 0 6px; font-size:14.5px; font-weight:800; color:var(--navy)}
 
 /* 五條規則：一條一行，每條 ≤ 25 字的主句 + 一句補充 */
@@ -604,6 +611,46 @@ footer code{background:rgba(255,255,255,.12); padding:1px 4px; border-radius:3px
       <h2>跌到哪裡才加碼 <span class="note">（看的是大盤，不是 2 倍 ETF 自己）</span></h2>
       <div class="ladder" id="aLadder"></div>
       <div class="tblnote" id="aLadderNote">—</div>
+      <div class="when" id="aWhen">
+        <b class="h">什麼時候動手？</b>
+        <ul>
+          <li><b>判斷只看收盤價。</b>大盤收盤價跌到（或低於）上面的點位，那一批才算觸發。
+            盤中碰到、但收盤沒破的，<b>不算</b>。</li>
+          <li><b>收盤確認後，下一個交易日動手。</b>隔天把那一批現金投入 —— 不用搶當天，也不要拖到月底。</li>
+          <li><b>觸發了就照做。</b>同一輪行情裡，收盤一旦跌破某個點位，那一批就算觸發；
+            之後大盤反彈回到線上，也照樣投入。如果一天內連跌破兩條線，兩批一起投。</li>
+        </ul>
+      </div>
+      <details class="x how" id="adv-intraday">
+        <summary>想更積極：盤中碰到就先買，歷史上會比較好嗎？</summary>
+        <div class="body">
+          <p>以上面「收盤確認、隔天買」當基準，把「盤中碰到就買」也回測過（1999 年起，三批加碼與建倉加速器都測了）：</p>
+          <ul>
+            <li><b>差距很小：</b>終值中位數只多約 <b>0.5～1.5%</b>（掛單成交 +0.6%、盤中碰到後當天收盤買 +1.4%）；
+              三批加碼拉到 15 年看，Calmar 差在 −0.003 ～ +0.001，等於沒差。</li>
+            <li><b>一點滑價就沒了：</b>成交價只要比門檻差 1%，建倉加速器的優勢就消失（中位數 0.997 倍，只有 45% 的起點比較好）。</li>
+            <li><b>好壞看崩盤長什麼樣：</b>急跌急彈（2015、2020、2025）好 2～7%；
+              緩跌的熊市（2000、2002）反而差 2～8% —— 因為買得更早，也買在更高的價位。</li>
+          </ul>
+          <div class="scroll"><table>
+            <thead><tr><th>哪一批</th><th>本站規則<br><small>收盤確認 → 隔天收盤買</small></th><th>盤中碰到就掛單買<br><small>（理想成交）</small></th><th>盤中碰到，當天收盤買</th></tr></thead>
+            <tbody>
+              <tr><td>第 1 批　2000-08</td><td class="num">08-31　7,617</td><td class="num">08-29　7,652　<small>+0.5%</small></td><td class="num">08-29　7,817　<small>+2.6%</small></td></tr>
+              <tr><td>第 2 批　2000-09</td><td class="num">09-25　6,677</td><td class="num">09-22　6,631　<small>−0.7%</small></td><td class="num">09-22　6,612　<small>−1.0%</small></td></tr>
+              <tr><td>第 3 批　2000-10</td><td class="num">10-19　5,081</td><td class="num risk-num">10-13　5,578　<small>+9.8%</small></td><td class="num risk-num">10-13　5,876　<small>+15.6%</small></td></tr>
+              <tr><td>第 1 批　2020-03</td><td class="num">03-20　9,234</td><td class="num">03-19　9,085　<small>−1.6%</small></td><td class="num">03-19　8,681　<small>−6.0%</small></td></tr>
+              <tr><td>第 1 批　2022-09</td><td class="num">09-27　13,827</td><td class="num">09-26　13,895　<small>+0.5%</small></td><td class="num">09-26　13,778　<small>−0.4%</small></td></tr>
+              <tr><td>第 1 批　2025-04</td><td class="num">04-10　19,000</td><td class="num">04-08　18,293　<small>−3.7%</small></td><td class="num">04-08　18,460　<small>−2.8%</small></td></tr>
+            </tbody>
+          </table></div>
+          <p class="tblnote">表中是成交當天的大盤點位；百分比是跟本站規則比，正值＝買得比較貴、負值＝買得比較便宜。
+            2000-10-13 與 2020-03-19 開盤就已經低於門檻（跳空），所以那兩列的「掛單」取開盤價。</p>
+          <p class="tblnote">⚠ 只有 6 次事件、約 5 輪行情，差距小於誤差，所以<b>本站不把它列為規則</b>，只當參考。
+            「掛單買」的價格是理想值：券商的觸價單看的是 ETF 自己的價格、不是大盤，實際會有落差。
+            另外，歷史上沒有出現過「整輪行情盤中碰到、收盤卻從來沒破」的例子，所以這種情況本身無法回測。
+            <span class="src weak">來源待補</span>（回測腳本尚未放進本專案）</p>
+        </div>
+      </details>
       <details class="x how">
         <summary>為什麼是 −25 / −35 / −45？而且第三格其實幾乎沒用過</summary>
         <div class="body">
@@ -806,9 +853,9 @@ footer code{background:rgba(255,255,255,.12); padding:1px 4px; border-radius:3px
           分批<b>不是</b>在挑時機 —— 回測顯示今天的估值對未來一年幾乎沒有預測力
           （相關程度只有 <b>−0.026</b>，等於零）。分批純粹是<b>讓你自己心裡好過一點</b>的工具，
           好讓你不會在買完隔天大跌時崩潰賣掉。</li>
-        <li><b>買的過程中隨時掛著「加速器」。</b>只要大盤從最高點跌破
-          <span data-r="accel">—</span>，就把<b>還沒投進去的那部分核心</b>一次投完
-          （注意：是核心還沒投的部分，<b>不是你全部的錢</b>）。<br>
+        <li><b>買的過程中隨時掛著「加速器」。</b>只要大盤<b>收盤價</b>從最高點跌破
+          <span data-r="accel">—</span>，就在<b>下一個交易日</b>把<b>還沒投進去的那部分核心</b>一次投完
+          （注意：是核心還沒投的部分，<b>不是你全部的錢</b>；盤中碰到但收盤沒破，不算）。<br>
           這條很重要：<b>只分批、不掛加速器，長期成績會明顯變差。</b>
           下面那個「分批 vs 一次投入的完整數字」可以點開看。</li>
         <li>買完之後這條規則就結束了，之後只看上面的加碼水位。
@@ -1960,9 +2007,10 @@ footer code{background:rgba(255,255,255,.12); padding:1px 4px; border-radius:3px
         + '<br><span style="color:var(--muted)">（分幾個月是下面「現在貴不貴」那張溫度計決定的，'
         + '現在偏貴所以慢一點。）</span>');
       if (ea2) {
-        steps.push('這段期間<b>隨時盯著一件事</b>：只要大盤跌到 <b>' + fmt(ea2.triggerIndex, 0)
+        steps.push('這段期間<b>隨時盯著一件事</b>：只要大盤<b>收盤</b>跌到 <b>' + fmt(ea2.triggerIndex, 0)
           + ' 點</b>（離最高點 ' + (ea2.level * 100).toFixed(0) + '%），'
-          + '就<b>把還沒買的部分一次買完</b>，不要再慢慢分了。');
+          + '就在<b>下一個交易日</b><b>把還沒買的部分一次買完</b>，不要再慢慢分了。'
+          + '盤中碰到、收盤沒破，不算。');
       }
       steps.push('另外那 <b>' + fmt(resAmt, 1) + ' 萬</b>先放定存或短期債<b>不要動</b> —— '
         + '那是等大盤跌深了才用的（見下方「跌到哪裡才加碼」）。');
@@ -2230,7 +2278,7 @@ footer code{background:rgba(255,255,255,.12); padding:1px 4px; border-radius:3px
         var amt = tw * sel.reserveW * t.share;
         return '<div class="lrow' + (t.fired ? ' on' : '') + '"><span class="node"></span><div class="body">'
           + '<span class="amt num">' + fmt(amt, 1) + ' 萬</span>'
-          + '<div class="t">第 ' + t.no + ' 批　大盤跌到 ' + fmt(t.triggerIndex, 0) + ' 點　'
+          + '<div class="t">第 ' + t.no + ' 批　大盤收盤跌到 ' + fmt(t.triggerIndex, 0) + ' 點　'
           + '<span class="rule-num">（' + (t.level * 100).toFixed(0) + '%）</span>'
           + '　<span class="tag ' + (t.fired ? 'done">已投入' : 'wait">還沒到') + '</span></div>'
           + '<div class="s">投入現金的 ' + (t.share * 100).toFixed(0) + '%'
@@ -2319,18 +2367,18 @@ footer code{background:rgba(255,255,255,.12); padding:1px 4px; border-radius:3px
       } else if (res.entryAccel && res.entryAccel.reached) {
         head = '⚡ 加速器觸發了：把核心還沒投的部分一次投完';
         sub = res.nextTranche
-          ? '之後維持下方配置；等大盤跌到 ' + fmt(res.nextTranche.triggerIndex, 0) + ' 點再照規則加碼'
+          ? '之後維持下方配置；等大盤收盤跌到 ' + fmt(res.nextTranche.triggerIndex, 0) + ' 點再照規則加碼'
           : '之後維持下方配置';
       } else if (nFired === 0) {
         head = '今天不必做任何事';
         sub = res.nextTranche
-          ? '維持下方配置；等大盤跌到 ' + fmt(res.nextTranche.triggerIndex, 0) + ' 點再照規則加碼'
+          ? '維持下方配置；等大盤收盤跌到 ' + fmt(res.nextTranche.triggerIndex, 0) + ' 點再照規則加碼'
           : '維持下方配置';
       } else if (nFired < res.tranches.length) {
         head = '現金已投入 ' + (res.deployed * 100).toFixed(0) + '%，維持不動，等第 '
           + (nFired + 1) + ' 批';
         sub = res.nextTranche
-          ? '等大盤跌到 ' + fmt(res.nextTranche.triggerIndex, 0) + ' 點再投下一批'
+          ? '等大盤收盤跌到 ' + fmt(res.nextTranche.triggerIndex, 0) + ' 點再投下一批'
           : '維持下方配置';
       } else {
         head = '現金三批都投完了 —— 滿倉，等大盤創新高才補回來';
@@ -2411,12 +2459,15 @@ footer code{background:rgba(255,255,255,.12); padding:1px 4px; border-radius:3px
     // 建倉加速器：只影響「還沒進場的錢」
     var ea = res.entryAccel;
     if (ea) {
-      $('vAccel').textContent = '大盤跌到 ' + fmt(ea.triggerIndex, 0)
+      $('vAccel').textContent = '大盤收盤跌到 ' + fmt(ea.triggerIndex, 0)
         + ' 點（離最高點 ' + (ea.level * 100).toFixed(0) + '%）';
+      // 這個旗標只比對「最新一天」的收盤，沒有記憶：跌破後隔天一反彈，它就變回「還沒觸發」。
+      // 所以觸發的那一天要提醒讀者自己記下來，並說清楚反彈也照做。
       $('vAccelNote').textContent = ea.reached
-        ? '已經觸發 → 核心還沒投的部分應該一次投完'
+        ? '最新收盤已跌破 → 下一個交易日把核心還沒投的部分一次投完（請記下觸發日：之後大盤反彈回線上，'
+          + '這裡會變回「還沒觸發」，但你仍要照做）'
         : '還要再跌 ' + fmt(Math.abs(ea.distPts), 0) + ' 點（' + Math.abs(ea.distPct).toFixed(2) + '%）'
-          + '　跌破就把核心剩下的額度一次投完';
+          + '　收盤跌破，就在下一個交易日把核心剩下的額度一次投完';
     } else {
       $('vAccel').textContent = '—';
       $('vAccelNote').textContent = '—';
@@ -2435,11 +2486,13 @@ footer code{background:rgba(255,255,255,.12); padding:1px 4px; border-radius:3px
         + '% 的現金不參與，它照上面的加碼水位走。'
         + '<br>例：這 ' + fmt(tw, 1) + ' 萬、' + sel.name + '型 → 要買 2 倍 ETF 的目標是 '
         + fmt(coreAmt, 1) + ' 萬。若你已經分批買了三成（' + fmt(done, 1) + ' 萬），'
-        + '跌破當天就把剩下的 <b>' + fmt(left, 1) + ' 萬</b>一次買完'
+        + '收盤跌破後，下一個交易日就把剩下的 <b>' + fmt(left, 1) + ' 萬</b>一次買完'
         + (sameDay
           ? '；<b>同一天</b>現金也會觸發第 1 批、再投入 ' + fmt(firstBatch, 1)
             + ' 萬（合計 ' + fmt(left + firstBatch, 1) + ' 萬）—— 加速器的水位刻意跟第 1 批同一格。'
           : '。（加速器水位與第 1 批不同格，兩者不會同一天觸發。）')
+        + '<br>⚠ 上面那個「已觸發／還沒觸發」只看<b>最新一天</b>的收盤：哪一天收盤跌破，請自己記下來、下一個交易日照做；'
+        + '就算之後大盤反彈、這裡又變回「還沒觸發」，也一樣照做。'
         + '<br>建倉完成之後這條規則就結束了，之後只看加碼水位。';
     }
 
@@ -2465,9 +2518,10 @@ footer code{background:rgba(255,255,255,.12); padding:1px 4px; border-radius:3px
         + (rec.baseExposure / 100).toFixed(1) + '</b> 元',
         '2 倍 ETF 是 ' + coreLabel(d) + '；現金就放定存或短期債，不要拿去做別的。'
         + '這個比例平常不用動，漲跌都不管。'],
-      ['大盤從<b>歷史最高點</b>跌到 <b>' + lv + '</b> 時，依序把現金投入 <b>' + sh + '</b>',
+      ['大盤<b>收盤價</b>從<b>歷史最高點</b>跌到 <b>' + lv + '</b> 時，依序把現金投入 <b>' + sh + '</b>',
         '看的是<b>大盤</b>跌多少，不是看你的 2 倍 ETF 跌多少（它會跌更多，別被嚇到）。'
-        + '跌越深投越多，因為便宜的機會不常有。'],
+        + '跌越深投越多，因為便宜的機會不常有。'
+        + '<br><b>以收盤價判斷，收盤確認後的下一個交易日動手</b>；盤中碰到但收盤沒破，不算（細節見「跌到哪裡才加碼」）。'],
       [gapTxt
         ? '大盤<b>創歷史新高</b>，<b>而且</b>距上次補回滿 <b>' + gapTxt
           + '</b> → 賣掉一些 ETF，把現金補回原本的比例'

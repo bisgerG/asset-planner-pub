@@ -543,7 +543,9 @@ function render(res){
         <td class="n">${(bands.POR[i]*100).toFixed(0)}%</td><td class="n">${wan(reserve*bands.POR[i])}</td></tr>`).join('')
       +`</tbody></table>
       <p class="small mut">每個水位<b>只觸發一次</b>;等大盤重新創新高,這些水位才重新計算。
-        加碼的錢投進槓桿部位,不是隨便買。</p>`;
+        加碼的錢投進槓桿部位,不是隨便買。</p>
+      <p class="small mut"><b>什麼時候動手:</b>以大盤<b>收盤價</b>為準 —— 收盤價跌到上表的水位,才算那一批觸發;
+        收盤確認後,<b>下一個交易日</b>投入那一批。盤中碰到但收盤沒破,不算。</p>`;
   }else if(I.mech==='bh'){
     H+=`<p class="lead"><b>什麼都不用做。</b>你選的是買進持有:不再平衡、不加碼、不看盤。
       這是最省心、也最不容易做錯的一種。</p>`;

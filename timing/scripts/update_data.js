@@ -270,8 +270,8 @@ const STRATEGY = {
 // V2.2：慢速由 9~12 拉長到 18~24 個月，但一律搭配價格加速器 —— 沒有加速器的
 // 慢分批會把全樣本中位數從 661 萬砍到 465 萬，加速器才是讓慢分批可行的關鍵。
 const PACE = [
-  { minPct: 0.80, label: '慢速', months: '18 ~ 24 個月', note: '估值處於歷史高位，拉長分批以壓低最差情境；跌破加速水位即一次投完' },
-  { minPct: 0.35, label: '中速', months: '9 ~ 12 個月',  note: '估值中性，標準分批速度；跌破加速水位即一次投完' },
+  { minPct: 0.80, label: '慢速', months: '18 ~ 24 個月', note: '估值處於歷史高位，拉長分批以壓低最差情境；收盤跌破加速水位，下一個交易日一次投完' },
+  { minPct: 0.35, label: '中速', months: '9 ~ 12 個月',  note: '估值中性，標準分批速度；收盤跌破加速水位，下一個交易日一次投完' },
   { minPct: 0.00, label: '快速', months: '0 ~ 3 個月',   note: '估值偏低，可直接一次建倉' },
 ];
 
@@ -656,7 +656,7 @@ function drawdownMonthly(rows) {
   console.log(`  市場 P/E ${payload.pe.display}（歷史第 ${payload.pe.pctile.toFixed(1)} 百分位）→ 分批速度 ${pace.label}：${pace.months}`);
   const ea = res.entryAccel;
   console.log(`  建倉加速器 @ 指數 ${ea.triggerIndex}（回撤 ${(ea.level * 100).toFixed(0)}%）：`
-    + (ea.reached ? '已觸發 → 核心剩餘額度應一次投完'
+    + (ea.reached ? '最新收盤已跌破 → 下一個交易日核心剩餘額度應一次投完'
                   : `還差 ${ea.distPts} 點（${ea.distPct}%）`));
   const rg = BLEND.range, dm = BLEND.demo;
   console.log(`  跨市場配置預設：台股 ${dm.tw}% / S&P500 2x ${dm.spx}%`
