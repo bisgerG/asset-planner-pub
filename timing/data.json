@@ -1,6 +1,6 @@
 {
   "version": "V3.1",
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "product": {
     "ticker": "00685L",
     "name": "群益臺灣加權正2"
@@ -705,11 +705,11 @@
     "epsAsOf": "2026 Q1"
   },
   "pe": {
-    "value": 27.5056,
-    "display": 27.51,
+    "value": 21.61,
+    "display": 21.61,
     "asOf": "2026-12-04",
     "exact": true,
-    "pctile": 97.1354,
+    "pctile": 84.375,
     "pace": {
       "minPct": 0.8,
       "label": "慢速",
@@ -2252,7 +2252,7 @@
     ],
     [
       "2026-12",
-      27.5056
+      21.61
     ]
   ],
   "ddHistory": [
