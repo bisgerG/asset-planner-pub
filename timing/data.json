@@ -6,17 +6,17 @@
     "name": "群益臺灣加權正2"
   },
   "taiex": {
-    "date": "2026-12-14",
-    "close": 37028.17,
-    "change": 213.78,
-    "changePct": 0.58
+    "date": "2026-12-15",
+    "close": 36102.06,
+    "change": -926.11,
+    "changePct": -2.5
   },
   "reserve": {
     "ath": 49822.55,
     "athDate": "2026-10-06",
     "trough": 36033.29,
     "troughDate": "2026-11-20",
-    "curDd": -25.68,
+    "curDd": -27.54,
     "maxDd": -27.68,
     "deployed": 0.1667,
     "tranches": [
@@ -27,8 +27,8 @@
         "share": 0.16666666666666666,
         "triggerIndex": 37367,
         "fired": true,
-        "distPts": 339,
-        "distPct": 0.91,
+        "distPts": 1265,
+        "distPct": 3.5,
         "leveredDd": -43.7
       },
       {
@@ -38,8 +38,8 @@
         "share": 0.3333333333333333,
         "triggerIndex": 32385,
         "fired": false,
-        "distPts": -4644,
-        "distPct": -12.54,
+        "distPts": -3717,
+        "distPct": -10.3,
         "leveredDd": -57.7
       },
       {
@@ -49,8 +49,8 @@
         "share": 0.5,
         "triggerIndex": 27402,
         "fired": false,
-        "distPts": -9626,
-        "distPct": -26,
+        "distPts": -8700,
+        "distPct": -24.1,
         "leveredDd": -69.7
       }
     ],
@@ -105,19 +105,19 @@
       "level": -0.25,
       "triggerIndex": 37367,
       "reached": true,
-      "distPts": 339,
-      "distPct": 0.91
+      "distPts": 1265,
+      "distPct": 3.5
     },
     "reset": {
       "gapDays": 63,
       "lastDate": "2026-09-22",
       "lastClose": 47800.17,
-      "elapsed": 54,
+      "elapsed": 55,
       "gateOpen": false,
-      "gateIn": 9,
+      "gateIn": 8,
       "gateEta": "2026-12-22",
       "level": 49822.55,
-      "levelPct": 34.55,
+      "levelPct": 38,
       "resets": 20,
       "blocked": 244
     },
@@ -128,8 +128,8 @@
       "share": 0.3333333333333333,
       "triggerIndex": 32385,
       "fired": false,
-      "distPts": -4644,
-      "distPct": -12.54,
+      "distPts": -3717,
+      "distPct": -10.3,
       "leveredDd": -57.7
     }
   },
@@ -4496,9 +4496,9 @@
     ],
     [
       "2026-12",
-      -25.68,
-      -26.11,
-      11
+      -27.54,
+      -27.54,
+      15
     ]
   ],
   "sources": {
